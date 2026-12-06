@@ -105,6 +105,7 @@ footer{background:var(--deep);color:var(--ice)}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.me{order:-1;justify-self:start;width:min(60%,230px)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.inspect,.grid2,.edu,.contact{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav{position:static}}
 @media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}.hint{display:none}.fig{height:380px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -311,8 +312,8 @@ footer{background:var(--deep);color:var(--ice)}
 const blocks=[
   {name:'ADC Viet Nam',tag:'2021',role:'Frontend developer',when:'Mar 2021 – Dec 2021',note:'First job: frontends for 4 websites, bug fixing, code review and cross-team testing.',tech:['HTML','CSS','JavaScript','jQuery']},
   {name:'Melisoft',tag:'2022',role:'Fullstack developer',when:'Feb 2022 – May 2025',note:'Critical features, mentoring interns, a 30% smaller bundle and the move to Next.js App Router.',tech:['Node.js','LoopBack 4','Next.js','MongoDB','Redis']},
-  {name:'Medoo',tag:'project',role:'Fullstack developer, blockchain lead',when:'Project',note:'Decentralised education: per-site SEO, sub-500ms APIs, 40% lighter first load, token revenue payouts.',tech:['Next.js','Solidity','Web3']},
-  {name:'QikQiz',tag:'project',role:'Team lead',when:'Project',note:'Enterprise exams: from lagging at 10k users to smooth past 100k, reports down to ~300ms.',tech:['Next.js','Caching','MongoDB']},
+  {name:'Medoo',tag:'project',role:'Fullstack developer, blockchain lead',when:'',note:'Decentralised education: per-site SEO, sub-500ms APIs, 40% lighter first load, token revenue payouts.',tech:['Next.js','Solidity','Web3']},
+  {name:'QikQiz',tag:'project',role:'Team lead',when:'',note:'Enterprise exams: from lagging at 10k users to smooth past 100k, reports down to ~300ms.',tech:['Next.js','Caching','MongoDB']},
   {name:'Techmely',tag:'2024',role:'Fullstack developer, open source',when:'Mar 2024 – Dec 2024',note:'Social login and email system for Kungfutech; an admin CRUD kit for Antokr that saved ~70% of the work.',tech:['React','Node.js','OAuth']},
   {name:'Realbox',tag:'Solana',role:'Blockchain developer',when:'Hackathon entry',note:'Real estate tokenization on Solana: Rust and Anchor programs tuned for fewer compute units.',tech:['Rust','Anchor','Solana']},
   {name:'Freelance',tag:'now',role:'Fullstack engineer',when:'Jun 2025 – now',note:'NestJS microservices, Next.js frontends tuned for SSR, and a group finance app in Rust.',tech:['NestJS','Next.js','Rust']}
@@ -325,7 +326,7 @@ const select=(i,byUser)=>{
   active=i;if(byUser)touched=true;
   chips.querySelectorAll('.chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i?'true':'false'));
   const b=blocks[i];
-  det.innerHTML=`<h3>${esc(b.name)}</h3><p class="meta">${esc(b.role)}, ${esc(b.when)}</p><p>${esc(b.note)}</p><ul class="tags">${b.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+  det.innerHTML=`<h3>${esc(b.name)}</h3><p class="meta">${esc(b.role)}${b.when?', '+esc(b.when):''}</p><p>${esc(b.note)}</p><ul class="tags">${b.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
   setVisual(i);
 };
 chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)select(+c.dataset.i,true)});
@@ -412,7 +413,7 @@ if(!gl){document.getElementById('noweb').style.display='grid'}else{
       else g.position.set(t*gap,w*.7,Math.cos(i*1.1)*1.1);
     });
     chain();
-    const span=(n-1)*gap+2.2,half=Math.tan(T.MathUtils.degToRad(cam.fov/2));
+    const span=(n-1)*gap+(vertical?2.6:3.2),half=Math.tan(T.MathUtils.degToRad(cam.fov/2));
     const dist=vertical?(span/2)/half+1:(span/2)/(half*cam.aspect)+1;
     cam.position.set(0,vertical?0:1.6,Math.max(dist,9));cam.lookAt(0,0,0);
     cam.updateProjectionMatrix();draw();
