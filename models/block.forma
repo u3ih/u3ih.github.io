@@ -1,4 +1,0 @@
-block = box(1.2, 1.2, 1.2)
-  | inset(all, 0.17, depth=-0.07)
-  | bevel(sharp, 0.03)
-  | mat("block", color=(0.06, 0.24, 0.30), metallic=0.3, roughness=0.35)
